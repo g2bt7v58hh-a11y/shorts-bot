@@ -317,12 +317,18 @@ def find_video(query, used_ids, min_seconds):
 
 
 def download(url, dest):
-    with requests.get(url, stream=True, timeout=120) as r:
-        r.raise_for_status()
-        with open(dest, "wb") as f:
-            for part in r.iter_content(1 << 20):
-                f.write(part)
-    return dest
+    for attempt in range(4):
+        with requests.get(url, stream=True, timeout=120) as r:
+            if r.status_code == 429 and attempt < 3:   # "too many requests" - wait and retry
+                wait = 30 * (attempt + 1)
+                log(f"  (clip site is busy - waiting {wait}s)")
+                import time; time.sleep(wait)
+                continue
+            r.raise_for_status()
+            with open(dest, "wb") as f:
+                for part in r.iter_content(1 << 20):
+                    f.write(part)
+            return dest
 
 
 def own_clips():
