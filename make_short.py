@@ -69,11 +69,20 @@ Topic: "{topic}"
 
 Write a voiceover script that takes about 45 seconds to read aloud
 (about 140 words total - between 130 and 145). Rules:
-- Open with a scroll-stopping hook in the first sentence (a surprising fact,
-  bold claim or question). No "Hey guys", no "In this video".
+- The FIRST sentence decides everything: viewers swipe away within 1 second.
+  Make it under 12 words and start with the most shocking, specific part of
+  the story (e.g. "Her blood knocked out 23 doctors in one night." or
+  "This man kept his dead patient in his bed for seven years." - these are
+  only examples of the style; write a new hook for this topic).
+  Never open with a date, a place, "In [year]", "Have you ever", "Did you
+  know", "Hey guys" or "In this video".
 - Short, punchy sentences. Conversational. One idea per sentence.
-- Build curiosity, deliver 3-4 genuinely interesting facts, end with a
-  memorable line or a question that invites comments.
+- Keep tension rising: hold back the strangest detail until the second half.
+- Deliver 3-4 genuinely interesting facts.
+- Make it LOOP: the last sentence should flow naturally back into the first
+  sentence, so the video feels seamless when it replays (e.g. end with
+  "...and that's why nobody can explain how" before the hook plays again).
+  Put a short question for the comments just BEFORE that final line.
 - Plain spoken text only: no emojis, hashtags, stage directions or markdown.
 - Only state facts you are confident are true. Do not exaggerate for drama.
 
@@ -83,7 +92,7 @@ search query describing something that can be FILMED (e.g. "ocean waves",
 
 Reply with JSON only, in exactly this shape:
 {{
-  "title": "catchy YouTube title under 70 characters",
+  "title": "curiosity-gap title under 60 characters that makes people NEED to know the answer, without giving it away (e.g. 'Why 23 Doctors Collapsed Around One Patient'). Do NOT use the words 'Unsolved Mystery', 'Creepiest', 'Most Chilling', 'Terrifying' or 'in History', and do not start with 'The'.",
   "scenes": [{{"narration": "...", "search": "..."}}],
   "description": "2-3 sentence YouTube description",
   "hashtags": ["#shorts", "..."]
@@ -99,7 +108,9 @@ Write an ORIGINAL, fictional first-person story narrated as if the poster is
 telling it, about 45 seconds aloud (about 140 words - between 130 and 145). Rules:
 - First sentence is the hook, like a post title read aloud
   (e.g. "Am I wrong for refusing to give up my seat for my sister's dog?").
+  Keep it under 15 words, and drop the reader straight into the conflict.
 - Fast pacing, short sentences, clear conflict, one satisfying twist or payoff.
+  Save the twist for the last third.
 - End with a question that makes viewers argue in the comments
   (e.g. "So... was I wrong?").
 - Invent everything: no real people, real usernames, or real Reddit posts.
@@ -112,7 +123,7 @@ query for something that can be FILMED that matches the moment (e.g.
 
 Reply with JSON only, in exactly this shape:
 {{
-  "title": "catchy title under 70 characters, like a Reddit post title",
+  "title": "title under 70 characters, like a Reddit post title. Vary the opening: do not always start with 'AITA' (also use 'My sister...', 'I refused to...', 'WIBTA...', 'I finally...').",
   "scenes": [{{"narration": "...", "search": "..."}}],
   "description": "1-2 sentence description",
   "hashtags": ["#shorts", "#storytime", "..."]
