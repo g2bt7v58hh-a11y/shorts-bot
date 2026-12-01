@@ -38,7 +38,8 @@ def pick_topic(history, niche):
     from google import genai
     from google.genai import types
 
-    done = [h["topic"] for h in history][-150:]
+    # topics AND titles, so the same story told a different way is also blocked
+    done = [f'{h["topic"][:160]} | {h.get("title", "")}' for h in history][-150:]
     if ms.is_story(niche):
         ask = ("Suggest ONE new, original story premise (one sentence, e.g. 'refusing to pay "
                "for my brother-in-law's surprise vacation'). Make it relatable, dramatic and "
@@ -49,7 +50,8 @@ def pick_topic(history, niche):
     prompt = f"""You choose topics for a YouTube Shorts / TikTok channel.
 Channel niche: "{niche}"
 
-Already covered (do NOT repeat or closely overlap these):
+Already covered (do NOT repeat these, and do NOT pick the same event, person,
+place or case under a different name or angle):
 {json.dumps(done, indent=0) if done else "(nothing yet)"}
 
 {ask}
