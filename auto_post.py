@@ -26,7 +26,7 @@ HISTORY = ms.HERE / os.getenv("HISTORY_FILE", "history.json")
 # Several niches separated by commas or "|" -> the bot takes turns between them.
 NICHES = [n.strip() for n in os.getenv("NICHE", "").replace("|", ",").split(",") if n.strip()] \
     or ["weird history", "reddit stories"]
-STORY_VOICE = os.getenv("STORY_VOICE", "en-US-AvaNeural").strip()
+STORY_VOICE = os.getenv("STORY_VOICE", "en-US-AriaNeural").strip()   # classic storytime voice
 
 
 def load_history():
