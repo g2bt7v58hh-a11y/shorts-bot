@@ -45,8 +45,8 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 PEXELS_API_KEY = os.getenv("PEXELS_API_KEY", "").strip()
 PIXABAY_API_KEY = os.getenv("PIXABAY_API_KEY", "").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
-DEFAULT_VOICE = os.getenv("VOICE", "en-US-AndrewNeural").strip()
-VOICE_SPEED = os.getenv("VOICE_SPEED", "+0%").strip()      # e.g. +0%, +10%, -5%
+DEFAULT_VOICE = os.getenv("VOICE", "en-US-ChristopherNeural").strip()   # deep, gripping narrator
+VOICE_SPEED = os.getenv("VOICE_SPEED", "+10%").strip()      # e.g. +0%, +10%, -5%
 MUSIC_VOLUME = float(os.getenv("MUSIC_VOLUME", "0.12"))     # 0.0 - 1.0
 
 W, H, FPS = 1080, 1920, 30
